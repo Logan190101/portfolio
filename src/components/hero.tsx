@@ -63,6 +63,15 @@ export function Hero({ t }: { t: Dictionary }) {
   const wordOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
   const avatarY = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const cardsY = useTransform(scrollYProgress, [0, 1], [0, -80]);
+  // Trên điện thoại các khối xếp dọc, nên tắt hiệu ứng trôi để chúng không đè lên nhau.
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setWide(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
   const summaryWords = t.summary.split(" ");
 
   return (
@@ -78,7 +87,7 @@ export function Hero({ t }: { t: Dictionary }) {
         transition={{ duration: 9, ease: [0.25, 0.1, 0.25, 1] }}
         className="relative mx-auto max-w-7xl origin-[50%_35%] px-6 md:px-8"
       >
-        <p className="mt-3 text-center text-sm font-medium tracking-[0.2em] md:text-lg">
+        <p className="mt-3 text-center text-xs font-medium tracking-[0.15em] sm:text-sm sm:tracking-[0.2em] md:text-lg">
           <Typed text={SUBTITLE} delay={T.subtitle} step={0.035} />
         </p>
 
@@ -100,7 +109,7 @@ export function Hero({ t }: { t: Dictionary }) {
           />
           <div
             aria-label={WORD}
-            className="flex justify-center py-2.5 font-display text-[clamp(60px,21vw,330px)] leading-[0.9] tracking-tight"
+            className="flex justify-center py-2.5 font-display text-[clamp(52px,18vw,330px)] lg:text-[clamp(60px,21vw,330px)] leading-[0.9] tracking-tight"
           >
             {Array.from(WORD).map((ch, i) => (
               <motion.span
@@ -117,8 +126,8 @@ export function Hero({ t }: { t: Dictionary }) {
           </div>
         </motion.div>
 
-        <div className="relative mt-[clamp(-240px,-13vw,-80px)] flex flex-wrap items-end justify-center gap-6">
-          <motion.div style={{ y: cardsY }} className="order-3 mb-10 w-full max-w-[340px] flex-[1_1_280px] lg:order-1">
+        <div className="relative mt-8 flex lg:mt-[clamp(-240px,-13vw,-80px)] flex-wrap items-end justify-center gap-6">
+          <motion.div style={wide ? { y: cardsY } : undefined} className="order-3 mb-10 w-full max-w-[340px] flex-[1_1_280px] lg:order-1">
             <div className="flex flex-col gap-4">
               <motion.div
                 initial={{ opacity: 0, x: -70 }}
@@ -185,12 +194,12 @@ export function Hero({ t }: { t: Dictionary }) {
             </div>
           </motion.div>
 
-          <motion.div style={{ y: avatarY }} className="order-1 w-full max-w-[400px] flex-[0_1_400px] lg:order-2">
+          <motion.div style={wide ? { y: avatarY } : undefined} className="order-1 w-full max-w-[340px] flex-[0_1_340px] lg:order-2 lg:max-w-[400px] lg:flex-[0_1_400px]">
             <motion.figure
               initial={{ opacity: 0, y: 140 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.6, delay: T.avatar, ease }}
-              className="rounded-[30px] border border-white/15 bg-[#0B0B0C]/85 p-6 pb-5 shadow-[0_30px_80px_rgba(20,0,4,0.65)] backdrop-blur-sm"
+              className="rounded-[30px] border border-white/15 bg-[#0B0B0C]/85 p-5 pb-4 lg:p-6 lg:pb-5 shadow-[0_30px_80px_rgba(20,0,4,0.65)] backdrop-blur-sm"
             >
               <div className="relative aspect-square overflow-hidden rounded-[22px]">
                 {site.portrait ? (
@@ -233,14 +242,14 @@ export function Hero({ t }: { t: Dictionary }) {
             >
               Professional Summary
             </motion.div>
-            <div className="relative mt-2">
+            <div className="relative mt-3 px-4 py-3">
               {/* Khung kính được kéo ra trước, chữ hiện sau. */}
               <motion.div
                 aria-hidden="true"
                 initial={{ clipPath: "inset(0 100% 0 0)" }}
                 animate={{ clipPath: "inset(0 0% 0 0)" }}
                 transition={{ duration: 1, delay: T.summary, ease }}
-                className="glass absolute -inset-x-4 -inset-y-3 rounded-[14px]"
+                className="glass absolute inset-0 rounded-[14px]"
               />
               <p className="relative text-[17px] leading-relaxed text-[#FFEDEB]">
                 {summaryWords.map((w, i) => (
