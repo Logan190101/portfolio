@@ -4,9 +4,9 @@ export function AloudMockup({ m }: { m: MockupText }) {
   return (
     <div
       aria-hidden="true"
-      className="flex aspect-[16/10] items-center justify-center gap-[6%] rounded-[14px] bg-gradient-to-br from-[#FFF4E8] to-[#FFE1D6] p-[4%] text-[#2A1A12] shadow-[0_30px_70px_rgba(59,0,8,0.45)]"
+      className="flex items-center justify-center gap-[6%] rounded-[14px] px-[4%] py-6 sm:aspect-[16/10] bg-gradient-to-br from-[#FFF4E8] to-[#FFE1D6] text-[#2A1A12] shadow-[0_30px_70px_rgba(59,0,8,0.45)] sm:p-[4%]"
     >
-      <div className="flex h-full w-[40%] flex-col gap-2.5 rounded-[26px] border-[6px] border-[#2A1A12] bg-white px-3 py-3.5 text-[11px] sm:w-[36%]">
+      <div className="flex w-[68%] max-w-[250px] flex-col gap-2.5 overflow-hidden rounded-[26px] border-[6px] border-[#2A1A12] bg-white px-3 py-3.5 text-[11px] sm:h-full sm:w-[36%] sm:max-w-none">
         <div className="flex justify-between gap-1 text-[#8A6A5A]">
           <span className="truncate">{m.scenario}</span>
           <span>3/6</span>
